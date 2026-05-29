@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eravitt Balance Checker (No PHP Extensions)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>EravittAI / USDT / USDC Balance Checker</h1>
+      <span class="tag">BSC Mainnet • Testnet</span>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <label class="label">Wallet</label>
+        <div class="wallet-box">
+          <input id="address" class="input" placeholder="0x... (connect or paste)" />
+          <button id="btn-connect" class="btn">Connect Wallet</button>
+          <button id="btn-copy" class="btn ghost" title="Copy address">Copy</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label">Network</label>
+        <select id="net" class="select">
+          <option value="mainnet">BSC Mainnet</option>
+          <option value="testnet">BSC Testnet</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="label">Asset</label>
+        <select id="asset" class="select">
+          <option value="EVP">EravittAI (EVP)</option>
+          <option value="USDT">USDT</option>
+          <option value="USDC">USDC</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="btn-check" class="btn primary">Show Balance</button>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div id="result" class="result hidden">
+        <div class="stat">
+          <div class="stat-title">Token</div>
+          <div class="stat-value" id="out-token">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Balance</div>
+          <div class="stat-value" id="out-balance">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Decimals</div>
+          <div class="stat-value" id="out-decimals">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Raw (hex)</div>
+          <div class="stat-value small" id="out-rawhex">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Token Address</div>
+          <div class="stat-value small" id="out-tokenaddr">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Network</div>
+          <div class="stat-value" id="out-network">—</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Using PHP API at <code>/api/get_balance.php</code> (no GMP/BCMath required)</span>
+    </footer>
+  </div>
+
+  <script>
+    window.__API_BASE__ = ""; // keep empty for same-origin, or set to your API origin
+  </script>
+  <script src="./assets/app.js" type="module"></script>
+</body>
+</html>
