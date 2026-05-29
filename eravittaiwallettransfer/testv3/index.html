@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eravitt AI | Wallet Transfer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Eravitt AI • Wallet Transfer</h1>
+    <button onclick="connectWallet()">Connect Wallet</button>
+  </header>
+
+  <div class="container">
+    <div class="section">
+      <label>Connected Wallet:</label>
+      <div id="account" class="address-display">Not connected</div>
+    </div>
+
+    <div class="section">
+      <label>Choose Token</label>
+      <select id="tokenSelect">
+        <option value="evp">EVP</option>
+        <option value="usdt">USDT</option>
+        <option value="usdc">USDC</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <label>Recipient Wallet Address</label>
+      <input type="text" id="recipient" placeholder="0x..." />
+    </div>
+
+    <div class="section">
+      <label>Amount</label>
+      <input type="number" id="amount" placeholder="Enter amount" />
+    </div>
+
+    <button onclick="sendToken()">Send</button>
+    <div id="status"></div>
+  </div>
+
+  <script src="js/tokenabi.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

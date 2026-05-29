@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EVP Wallet Transfer</title>
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body>
+  <h2>Send EVP Tokens (Wallet-to-Wallet)</h2>
+  <button onclick="connectWallet()">Connect Wallet</button>
+  <p id="account"></p>
+
+  <input type="text" id="recipient" placeholder="Recipient Wallet Address"><br><br>
+  <input type="text" id="amount" placeholder="Amount of EVP"><br><br>
+  <button onclick="sendEVP()">Send EVP</button>
+
+  <p id="status"></p>
+
+  <script>
+    const EVP_TOKEN_ADDRESS = "0x1e47862d642E90809E9C0ab21F84B3AE59f30c12";
+    const EVP_ABI = [
+      {
+        "constant": false,
+        "inputs": [
+          { "name": "_to", "type": "address" },
+          { "name": "_value", "type": "uint256" }
+        ],
+        "name": "transfer",
+        "outputs": [{ "name": "", "type": "bool" }],
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "decimals",
+        "outputs": [{ "name": "", "type": "uint8" }],
+        "type": "function"
+      }
+    ];
+
+    let web3;
+    let account;
+
+    async function connectWallet() {
+      if (window.ethereum) {
+        web3 = new Web3(window.ethereum);
+        await window.ethereum.enable();
+        const accounts = await web3.eth.getAccounts();
+        account = accounts[0];
+        document.getElementById("account").innerText = "Connected: " + account;
+      } else {
+        alert("Please install MetaMask!");
+      }
+    }
+
+    async function sendEVP() {
+      const to = document.getElementById("recipient").value;
+      const amount = document.getElementById("amount").value;
+      const token = new web3.eth.Contract(EVP_ABI, EVP_TOKEN_ADDRESS);
+
+      const decimals = await token.methods.decimals().call();
+      const amountInWei = web3.utils.toBN(amount * 10 ** decimals);
+
+      token.methods.transfer(to, amountInWei).send({ from: account })
+        .on("transactionHash", function(hash) {
+          document.getElementById("status").innerText = "Transaction sent: " + hash;
+        })
+        .on("receipt", function(receipt) {
+          document.getElementById("status").innerText += "\nTransfer successful!";
+
+          // Log to backend API
+          fetch("http://localprojects.local/eravittaiwallettransfer/getresponse.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              from: account,
+              to: to,
+              amount: amount,
+              txHash: receipt.transactionHash,
+              blockNumber: receipt.blockNumber,
+              gasUsed: receipt.gasUsed
+            })
+          });
+        })
+        .on("error", function(error) {
+          document.getElementById("status").innerText = "Error: " + error.message;
+        });
+    }
+  </script>
+</body>
+</html>

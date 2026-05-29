@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eravitt AI Token</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Eravitt AI Token</h1>
+    <p>1 Eravitt = <span id="evpRate">...</span> USDT</p>
+
+    <button id="connectWalletBtn">Connect Wallet</button>
+    <p id="walletAddress">Not Connected</p>
+
+    <div class="form-row">
+      <label for="currency">Select Currency:</label>
+      <select id="currency" disabled>
+        <option value="BNB" selected>BNB</option>
+        <option value="USDT" disabled>USDT</option>
+        <option value="USDC" disabled>USDC</option>
+      </select>
+
+      <label for="amount">Enter Amount (BNB):</label>
+      <input type="number" id="amount" placeholder="e.g. 0.1" />
+
+      <label for="tokenAmount">You will get (EVP):</label>
+      <input type="text" id="tokenAmount" readonly />
+      
+      <button id="buyBtn">Buy Tokens</button>
+    </div>
+  </div>
+
+  <!-- Wallet Selection Modal -->
+  <div id="walletModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Select Wallet</h2>
+      <div class="wallet-option" data-wallet="metamask">
+        🦊 MetaMask
+      </div>
+      <div class="wallet-option" data-wallet="trust">
+        🔐 Trust Wallet
+      </div>
+      <div class="wallet-option" data-wallet="walletconnect">
+       🔗 WalletConnect
+      </div>
+    </div>
+  </div>
+
+  <!-- WalletConnect Script -->
+  <script src="https://unpkg.com/@walletconnect/web3-provider/dist/umd/index.min.js"></script>
+
+  <!-- Web3.js Library -->
+  <script src="https://cdn.jsdelivr.net/gh/ethereum/web3.js/dist/web3.min.js"></script>
+
+  <!-- Custom JS Logic -->
+  <script src="assets/js/wallet.js"></script>
+  <script src="assets/js/price.js"></script>
+  <script src="assets/js/buytoken.js"></script>
+
+</body>
+</html>

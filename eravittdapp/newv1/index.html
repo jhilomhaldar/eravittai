@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eravitt AI Token</title>
+  <link rel="stylesheet" href="asset/css/style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Eravitt AI Token</h1>
+    <p>1 Eravitt = <span id="evpRate">...</span> USDT</p>
+
+    <button id="connectWalletBtn">Connect Wallet</button>
+    <button id="createInAppBtn" style="margin-left:10px;background:#5cf;">Create In-App Wallet</button>
+    <p id="walletAddress">Not Connected</p>
+
+    <div class="form-row">
+      <label for="currency">Select Currency:</label>
+      <select id="currency">
+        <option value="BNB" selected>BNB</option>
+        <option value="USDT">USDT</option>
+        <option value="USDC">USDC</option>
+      </select>
+
+      <label for="amount" id="amountLabel">Enter Amount (BNB):</label>
+      <input type="number" id="amount" placeholder="e.g. 0.1" />
+
+      <label for="tokenAmount">You will get (EVP):</label>
+      <input type="text" id="tokenAmount" readonly />
+
+      <button id="buyBtn">Buy Tokens</button>
+    </div>
+  </div>
+
+  <!-- Wallet Modal -->
+  <div id="walletModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Select Wallet</h2>
+      <div class="wallet-option" data-wallet="metamask">🦊 MetaMask</div>
+      <div class="wallet-option" data-wallet="walletconnect">🔗 WalletConnect</div>
+    </div>
+  </div>
+
+  <!-- In-App Wallet Modal -->
+  <div id="inappModal" class="modal">
+    <div class="modal-content">
+      <span class="close-inapp">&times;</span>
+      <h2>Create In-App Wallet</h2>
+      <input id="inappEmail" type="email" placeholder="you@example.com" style="width:100%;margin:8px 0;"/>
+      <input id="inappPassword" type="password" placeholder="Password (min 8 chars)" style="width:100%;margin:8px 0;"/>
+      <button id="inappCreateBtn">Create</button>
+      <hr style="margin:14px 0;"/>
+      <h3 style="margin:8px 0;">Restore Existing</h3>
+      <input id="restoreEmail" type="email" placeholder="you@example.com" style="width:100%;margin:8px 0;"/>
+      <input id="restorePassword" type="password" placeholder="Password" style="width:100%;margin:8px 0;"/>
+      <button id="inappRestoreBtn">Unlock</button>
+      <p id="inappStatus" style="margin-top:10px;color:#0f0;"></p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@walletconnect/web3-provider/dist/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+
+  <script>
+    window.CONFIG = {
+      network: { key: "bsc_testnet", label: "BSC Testnet", explorer: "https://testnet.bscscan.com" },
+      explorerTx: (tx)=>`https://testnet.bscscan.com/tx/${tx}`,
+      addresses: {
+        tokenSale: "0x64873814bc9b82F454850588CeAc30baCa03E395",
+        usdt: "0x84F0CBa97a3444eB53E74d91218EAEB20C9eab8a",
+        usdc: "0xF23cFCbf03C80b880Dd34B404A73197695Ad6783"
+      },
+      abi: {
+        tokenSale: [
+          {"inputs":[],"name":"buyWithBNB","outputs":[],"stateMutability":"payable","type":"function"},
+          {"inputs":[{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"buyWithUSDT","outputs":[],"stateMutability":"nonpayable","type":"function"},
+          {"inputs":[{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"buyWithUSDC","outputs":[],"stateMutability":"nonpayable","type":"function"},
+          {"inputs":[{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"string","name":"currency","type":"string"}],"name":"getUserTokenEstimate","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+          {"inputs":[],"name":"getCurrentPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+          {"anonymous":false,"inputs":[
+            {"indexed":true,"internalType":"address","name":"buyer","type":"address"},
+            {"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},
+            {"indexed":false,"internalType":"string","name":"currency","type":"string"}
+          ],"name":"TokensPurchased","type":"event"}
+        ],
+        erc20: [
+          {"inputs":[],"name":"decimals","outputs":[{"internalType":"uint8","name":"","type":"uint8"}],"stateMutability":"view","type":"function"},
+          {"inputs":[{"internalType":"address","name":"owner","type":"address"},{"internalType":"address","name":"spender","type":"address"}],"name":"allowance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+          {"inputs":[{"internalType":"address","name":"spender","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"approve","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"nonpayable","type":"function"}
+        ]
+      }
+    };
+  </script>
+
+  <script src="asset/js/wallet.js"></script>
+  <script src="asset/js/price.js"></script>
+  <script src="asset/js/buytoken.js"></script>
+</body>
+</html>
